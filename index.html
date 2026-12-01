@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fabiana Nascimento · Desenvolvedora de software</title>
+    <meta name="description" content="Currículo interativo de Fabiana Nascimento. Conheça minha experiência com React, Python, IA generativa e suporte técnico.">
+    <script src="tema.js"></script>
+    <link rel="icon" href="assets/fn.png">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="vendor/react.min.js"></script>
+    <script defer src="vendor/react-dom.min.js"></script>
+    <script defer src="dados.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#principal">Pular para o conteúdo</a>
+    <header id="inicio">
+      <div class="wrap bar">
+        <a class="brand" href="#principal"><img src="assets/fn.png" width="40" height="40" alt="">Fabiana Nascimento</a>
+        <nav aria-label="Navegação principal">
+          <a href="#experiencia">Experiência</a>
+          <a href="#formacao">Formação</a>
+          <a href="https://www.linkedin.com/in/fabiana-ferreira-nascimento/">LinkedIn</a>
+          <a href="https://github.com/Fabi-gif">GitHub</a>
+        </nav>
+        <button hidden type="button" id="tema" aria-label="Tema escuro" aria-pressed="false"><span class="day" aria-hidden="true">☀</span><span class="night" aria-hidden="true">☾</span></button>
+      </div>
+    </header>
+    <main id="principal" class="wrap">
+      <div class="hero">
+        <section class="intro">
+          <p class="kicker"><span aria-hidden="true">✦</span> DESENVOLVEDORA DE SOFTWARE</p>
+          <h1>Fabiana<br><em>Nascimento</em><span class="period">.</span></h1>
+          <p class="lead">Desenvolvo interfaces com React e uso Python e IA generativa para encontrar respostas em documentos e conferir de onde elas vieram.</p>
+          <div class="actions">
+            <a class="primary" href="assets/curriculo-fabiana.pdf" download>Baixar currículo <small>PDF</small></a>
+          </div>
+        </section>
+        <div class="portrait" aria-hidden="true">
+          <img src="assets/fabi-terminal.png" alt="" width="736" height="448">
+        </div>
+      </div>
+      <section id="experiencia" aria-labelledby="work-title">
+        <div class="section-head">
+          <h2 id="work-title">Experiência profissional<span>.</span></h2>
+        </div>
+        <div id="trajetoria"></div>
+      </section>
+      <section id="formacao" aria-labelledby="edu-title">
+        <h2 id="edu-title">Formação<span>.</span></h2>
+        <div class="edu">
+          <article>
+            <p class="meta">UNICID · Desde 2025</p>
+            <h3>Inteligência Artificial</h3>
+            <p>Graduação em andamento</p>
+          </article>
+          <article>
+            <p class="meta">UNICID · 2020</p>
+            <h3>Análise e Desenvolvimento de Sistemas</h3>
+            <p>Graduação concluída</p>
+          </article>
+        </div>
+        <p class="language">Idioma <strong>Inglês intermediário</strong></p>
+      </section>
+      <noscript>
+        <p>Ative o JavaScript para explorar os filtros de experiência ou consulte o currículo em PDF acima.</p>
+      </noscript>
+    </main>
+    <footer>
+      <div class="wrap bar">
+        <span>Fabiana Nascimento</span>
+        <nav aria-label="Navegação de rodapé">
+          <a id="codigo-curriculo" hidden>Código deste currículo</a>
+          <a href="#inicio">Voltar ao topo</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
