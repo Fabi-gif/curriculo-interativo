@@ -12,10 +12,10 @@ const experiences = [
     id: "speedwagon",
     company: "Speedwagon Serviço e Informática",
     role: "Desenvolvedora front-end",
-    when: "Freelance · por demanda",
+    when: "Freelance · set. a nov. de 2026",
     areas: ["Front-end","Testes"],
     tags: ["React","JavaScript","Material UI","Jest"],
-    text: "Desenvolvi funcionalidades em React e Material UI. Integrei serviços, corrigi falhas e mantive testes unitários com Jest."
+    text: "Desenvolvi funcionalidades para aplicações web com React, JavaScript e Material UI. Integrei serviços, corrigi falhas na plataforma e escrevi e mantive testes unitários com Jest."
   },
   {
     id: "riot",
