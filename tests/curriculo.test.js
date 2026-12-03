@@ -1,11 +1,36 @@
-const { experiences, filterByArea } = require('../dados');
 const assert = require('node:assert/strict');
-const testCase = typeof test === 'function' ? test : require('node:test');
-testCase('Todas mostra as quatro experiências sem duplicatas', () => {
-  assert.equal(filterByArea('Todas').length, 4);
-  assert.equal(new Set(experiences.map(item => item.id)).size, 4);
+const { test } = require('node:test');
+const { execFileSync } = require('node:child_process');
+const { mkdtempSync, readFileSync, rmSync } = require('node:fs');
+const { tmpdir } = require('node:os');
+const { join } = require('node:path');
+const { experiences, filterByArea } = require('../dados');
+
+test('Todas mostra cada experiência uma vez', () => {
+  assert.deepEqual(filterByArea('Todas'), experiences);
+  assert.equal(new Set(experiences.map(job => job.id)).size, experiences.length);
 });
-testCase('Front-end inclui os dois trabalhos e Testes aponta para Speedwagon', () => {
-  assert.deepEqual(filterByArea('Front-end').map(item => item.id), ['speedwagon', 'pinup']);
-  assert.deepEqual(filterByArea('Testes').map(item => item.id), ['speedwagon']);
+
+test('Cada filtro retorna as experiências da sua área', () => {
+  assert.deepEqual(filterByArea('Front-end').map(job => job.id), ['speedwagon', 'pinup']);
+  assert.deepEqual(filterByArea('Testes').map(job => job.id), ['speedwagon']);
+  assert.deepEqual(filterByArea('IA generativa').map(job => job.id), ['v2']);
+  assert.deepEqual(filterByArea('Suporte').map(job => job.id), ['riot']);
+  assert.deepEqual(filterByArea('Desconhecida'), []);
+});
+
+test('A exportação inclui recursos locais e o nome do PDF', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'curriculo-'));
+  try {
+    const output = join(directory, 'curriculo.html');
+    execFileSync(process.execPath, [join(__dirname, '../scripts/exportar-html.mjs'), output]);
+    const html = readFileSync(output, 'utf8');
+
+    assert.match(html, /data:image\/png;base64,/);
+    assert.match(html, /data:application\/pdf;base64,[^"]+" download="curriculo-fabiana\.pdf"/);
+    assert.match(html, /<style>/);
+    assert.doesNotMatch(html, /<script[^>]+src=|(?:src|href)="(?:assets\/|vendor\/|style\.css)/);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });

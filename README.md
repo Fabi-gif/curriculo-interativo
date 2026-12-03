@@ -4,14 +4,14 @@ Escolhi meu currículo como primeiro projeto do meu GitHub porque queria reunir 
 
 ![Capturas reais do currículo no desktop em tema claro e no celular em tema escuro](assets/previa.jpg)
 
-[Abrir currículo online](https://fabi-gif.github.io/curriculo-interativo/) · Endereço do projeto após a ativação do GitHub Pages.
+[Abrir currículo online](https://fabi-gif.github.io/curriculo-interativo/).
 
 ## O que explorar
 
 - Filtre as experiências por área para encontrar trabalhos de front-end, testes, IA generativa ou suporte.
 - Alterne entre os temas claro e escuro. A primeira visita acompanha o aparelho e o navegador guarda a escolha manual.
 - No celular, use os atalhos para experiência e formação. O PDF inclui links para LinkedIn e GitHub.
-- Na publicação em `fabi-gif.github.io`, o rodapé oferece acesso ao código deste currículo.
+- O rodapé oferece acesso ao código deste currículo.
 
 ## Abrir
 
@@ -39,4 +39,4 @@ Para gerar o HTML que pode ser enviado como arquivo único, execute `npm run exp
 
 ## Testes
 
-Com Node.js 18 ou superior, rode `npm run test:offline`. Para executar os mesmos casos com Jest, rode `npm install` e `npm test`. Os testes cobrem a filtragem e o total de experiências.
+Com Node.js 22 ou superior, rode `npm test`. O comando usa o executor de testes do Node e funciona sem instalar dependências. O GitHub Actions executa os testes em pushes para `main` e pull requests, incluindo uma verificação do HTML portátil.

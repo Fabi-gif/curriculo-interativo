@@ -6,7 +6,7 @@
   --line: #d6cdd9;
   --purple: #724c85;
   --lilac: #eadef1;
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: system-ui, sans-serif;
   color: var(--ink);
   background: var(--paper);
   font-size: 100%;
@@ -47,9 +47,6 @@ a:focus-visible, button:focus-visible, article:focus-visible {
 
 .bar {
   justify-content: space-between;
-}
-
-.bar {
   min-height: 78px;
   gap: 18px;
 }
@@ -98,7 +95,7 @@ nav a:hover {
 }
 
 .kicker, .meta, .job-meta, .company, .tags {
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: ui-monospace, monospace;
 }
 
 .kicker {
@@ -205,6 +202,12 @@ h2 {
   font-size: .9rem;
 }
 
+.results-count {
+  margin: -14px 0 16px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
 .filters button[aria-pressed=true] {
   background: var(--ink);
   color: var(--paper);
@@ -301,7 +304,7 @@ footer .bar>span {
   font-size: 1.2rem;
 }
 
-.skip, .sr-only {
+.skip {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -397,7 +400,7 @@ footer .bar>span {
   }
 
   .intro h1 {
-    font-size: clamp(3.6rem, 12vw, 5rem);
+    font-size: clamp(2.8rem, 12vw, 5rem);
   }
 
   .intro h1, .lead {
@@ -472,15 +475,18 @@ footer .bar>span {
     grid-row: 1;
   }
 
-  .hero {
-    position: relative;
+  .intro, .portrait {
+    grid-area: 1 / 1;
+  }
+
+  .kicker {
+    margin-inline-end: 80px;
   }
 
   .portrait {
-    position: absolute;
-    right: 0;
-    top: 72px;
-    width: clamp(54px, 14vw, 90px);
+    place-self: start end;
+    width: clamp(54px, 12vw, 72px);
+    pointer-events: none;
   }
 
   [data-theme="dark"] .portrait::after {
@@ -488,24 +494,21 @@ footer .bar>span {
   }
 }
 
-@media (max-width: 370px) {
-  .portrait {
-    position: relative;
-    top: auto;
-    justify-self: end;
-    margin-top: -16px;
+@media (max-width: 390px) {
+  header nav {
+    gap: 4px 12px;
   }
 }
 
-@media (max-width: 390px) {
-  header nav {
-    display: grid;
-    grid-template-columns: repeat(4, max-content);
-    justify-content: space-between;
-    gap: 0;
-  }
-
+@media (pointer: coarse) {
   .filters button {
     min-height: 44px;
+  }
+}
+
+@media (max-width: 350px) {
+  header nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 }

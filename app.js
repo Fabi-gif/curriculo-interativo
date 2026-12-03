@@ -1,4 +1,4 @@
-const { createElement, Fragment, useState } = React;
+const { createElement, Fragment, useEffect, useState } = React;
 
 const areas = ['Todas', ...new Set(curriculo.experiences.flatMap(job => job.areas))];
 
@@ -27,6 +27,26 @@ function ExperienceCard({ job }) {
 
 function ExperienceList() {
   const [selectedArea, setSelectedArea] = useState('Todas');
+  const [linkedJob, setLinkedJob] = useState(() => window.location.hash.slice(1));
+
+  useEffect(() => {
+    function showLinkedJob() {
+      const jobId = window.location.hash.slice(1);
+      if (curriculo.experiences.some(job => job.id === jobId)) {
+        setSelectedArea('Todas');
+      }
+      setLinkedJob(jobId);
+    }
+
+    window.addEventListener('hashchange', showLinkedJob);
+    return () => window.removeEventListener('hashchange', showLinkedJob);
+  }, []);
+
+  useEffect(() => {
+    if (curriculo.experiences.some(job => job.id === linkedJob)) {
+      document.getElementById(linkedJob)?.scrollIntoView();
+    }
+  }, [linkedJob]);
   const jobs = curriculo.filterByArea(selectedArea);
   const countLabel = jobs.length === 1 ? '1 experiência' : jobs.length + ' experiências';
 
@@ -45,17 +65,9 @@ function ExperienceList() {
     Fragment,
     null,
     createElement('div', { className: 'filters', role: 'group', 'aria-label': 'Filtrar por área' }, filters),
-    createElement('span', { className: 'sr-only', role: 'status' }, countLabel),
+    createElement('p', { className: 'results-count', role: 'status' }, countLabel),
     jobs.map(job => createElement(ExperienceCard, { key: job.id, job }))
   );
 }
 
 ReactDOM.createRoot(document.getElementById('trajetoria')).render(createElement(ExperienceList));
-
-if (window.location.hostname === 'fabi-gif.github.io') {
-  const project = window.location.pathname.split('/')[1] || 'fabi-gif.github.io';
-  const repository = project === 'index.html' ? 'fabi-gif.github.io' : project;
-  const sourceLink = document.getElementById('codigo-curriculo');
-  sourceLink.href = 'https://github.com/Fabi-gif/' + repository;
-  sourceLink.hidden = false;
-}
