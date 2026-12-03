@@ -14,7 +14,6 @@ page = page.replace(/<script( defer)? src="([^"]+)"><\/script>/g, (_, defer, fil
 });
 page = page.replace('</body>', () => deferred.join('\n') + '\n</body>');
 page = page.replace('<link rel="stylesheet" href="style.css">', () => '<style>\n' + read('style.css') + '</style>');
-page = page.replace('download>Baixar currículo', 'download="curriculo-fabiana.pdf">Baixar currículo');
 
 const mimeTypes = { png: 'image/png', pdf: 'application/pdf' };
 page = page.replace(/(src|href)="(assets\/[^"]+\.(png|pdf))"/g, (_, attribute, file, ext) => {
