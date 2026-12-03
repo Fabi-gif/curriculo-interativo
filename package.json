@@ -3,11 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "test": "jest --runInBand",
-    "test:offline": "node --test tests/*.test.js",
+    "test": "node --test",
+    "test:offline": "npm test",
     "exportar": "node scripts/exportar-html.mjs"
-  },
-  "devDependencies": {
-    "jest": "29.7.0"
   }
 }
