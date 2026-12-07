@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node --test",
     "test:offline": "npm test",
-    "exportar": "node scripts/exportar-html.mjs"
+    "exportar": "node scripts/exportar-html.mjs",
+    "atualizar:experiencias": "node scripts/atualizar-experiencias.mjs"
   }
 }
