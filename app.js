@@ -1,38 +1,17 @@
-const { createElement, Fragment, useEffect, useState } = React;
+const { createElement, Fragment, useEffect, useLayoutEffect, useState } = React;
 
 const areas = ['Todas', ...new Set(curriculo.experiences.flatMap(job => job.areas))];
+const cards = Array.from(document.querySelectorAll('#trajetoria .job'));
 
-function ExperienceCard({ job }) {
-  const technologies = job.tags.map(tag => createElement('li', { key: tag }, tag));
-
-  return createElement(
-    'article',
-    { className: 'job', id: job.id, tabIndex: -1 },
-    createElement(
-      'div',
-      { className: 'job-meta' },
-      createElement('span', { className: 'diamond', 'aria-hidden': true }, '✧'),
-      job.when
-    ),
-    createElement(
-      'div',
-      null,
-      createElement('p', { className: 'company' }, job.company),
-      createElement('h3', null, job.role),
-      createElement('p', { className: 'description' }, job.text),
-      createElement('ul', { className: 'tags', 'aria-label': 'Tecnologias' }, technologies)
-    )
-  );
-}
-
-function ExperienceList() {
+function ExperienceFilters() {
   const [selectedArea, setSelectedArea] = useState('Todas');
   const [linkedJob, setLinkedJob] = useState(() => window.location.hash.slice(1));
+  const jobs = curriculo.filterByArea(selectedArea);
 
   useEffect(() => {
     function showLinkedJob() {
       const jobId = window.location.hash.slice(1);
-      if (curriculo.experiences.some(job => job.id === jobId)) {
+      if (cards.some(card => card.id === jobId)) {
         setSelectedArea('Todas');
       }
       setLinkedJob(jobId);
@@ -42,13 +21,16 @@ function ExperienceList() {
     return () => window.removeEventListener('hashchange', showLinkedJob);
   }, []);
 
-  useEffect(() => {
-    if (curriculo.experiences.some(job => job.id === linkedJob)) {
-      document.getElementById(linkedJob)?.scrollIntoView();
+  useLayoutEffect(() => {
+    const visibleIds = new Set(jobs.map(job => job.id));
+    for (const card of cards) {
+      card.hidden = !visibleIds.has(card.id);
     }
+  }, [jobs]);
+
+  useEffect(() => {
+    cards.find(card => card.id === linkedJob)?.scrollIntoView();
   }, [linkedJob]);
-  const jobs = curriculo.filterByArea(selectedArea);
-  const countLabel = jobs.length === 1 ? '1 experiência' : jobs.length + ' experiências';
 
   const filters = areas.map(area => createElement(
     'button',
@@ -60,14 +42,14 @@ function ExperienceList() {
     },
     area
   ));
+  const countLabel = jobs.length === 1 ? '1 experiência' : jobs.length + ' experiências';
 
   return createElement(
     Fragment,
     null,
     createElement('div', { className: 'filters', role: 'group', 'aria-label': 'Filtrar por área' }, filters),
-    createElement('p', { className: 'results-count', role: 'status' }, countLabel),
-    jobs.map(job => createElement(ExperienceCard, { key: job.id, job }))
+    createElement('p', { className: 'results-count', role: 'status' }, countLabel)
   );
 }
 
-ReactDOM.createRoot(document.getElementById('trajetoria')).render(createElement(ExperienceList));
+ReactDOM.createRoot(document.getElementById('filtros-experiencia')).render(createElement(ExperienceFilters));

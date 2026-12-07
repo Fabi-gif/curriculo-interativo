@@ -19,6 +19,10 @@ test('Cada filtro retorna as experiências da sua área', () => {
   assert.deepEqual(filterByArea('Desconhecida'), []);
 });
 
+test('O HTML publicado acompanha os dados das experiências', () => {
+  execFileSync(process.execPath, [join(__dirname, '../scripts/atualizar-experiencias.mjs'), '--check']);
+});
+
 test('A exportação inclui recursos locais e o nome do PDF', () => {
   const directory = mkdtempSync(join(tmpdir(), 'curriculo-'));
   try {
@@ -29,6 +33,9 @@ test('A exportação inclui recursos locais e o nome do PDF', () => {
     assert.match(html, /data:image\/png;base64,/);
     assert.match(html, /data:application\/pdf;base64,[^"]+" download="curriculo-fabiana\.pdf"/);
     assert.match(html, /<style>/);
+    for (const job of experiences) {
+      assert.ok(html.includes('<article class="job" id="' + job.id + '"'));
+    }
     assert.doesNotMatch(html, /<script[^>]+src=|(?:src|href)="(?:assets\/|vendor\/|style\.css)/);
   } finally {
     rmSync(directory, { recursive: true, force: true });

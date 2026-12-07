@@ -223,6 +223,10 @@ h2 {
   scroll-margin: 22px;
 }
 
+.job[hidden] {
+  display: none;
+}
+
 .job:target {
   background: var(--surface, #f2eaf6);
   border-radius: 6px;
