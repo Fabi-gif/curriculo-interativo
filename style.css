@@ -173,7 +173,7 @@ nav a:hover {
   image-rendering: pixelated;
 }
 
-#experiencia, #formacao {
+main > section {
   border-top: 1px solid var(--line);
   padding: 40px 0 30px;
   scroll-margin: 20px;
@@ -250,6 +250,22 @@ h2 {
   margin: 0;
   font-size: 1.35rem;
   letter-spacing: -.025em;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: minmax(12rem, 24%) 1fr;
+  gap: 12px 1rem;
+  line-height: 1.6;
+}
+
+.skills dt {
+  font-weight: 650;
+}
+
+.skills dd {
+  margin: 0;
+  color: var(--muted);
 }
 
 .description, .edu p, .language {
@@ -454,8 +470,17 @@ footer .bar>span {
     padding: 7px 11px;
   }
 
-  #experiencia, #formacao {
+  main > section {
     padding-top: 28px;
+  }
+
+  .skills {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .skills dd + dt {
+    margin-top: 10px;
   }
 
   header .bar {

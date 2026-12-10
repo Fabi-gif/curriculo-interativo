@@ -3,10 +3,10 @@ const experiences = [
     id: "v2",
     company: "V2 Integradora de Soluções",
     role: "Inteligência de Projetos",
-    when: "2026",
-    areas: ["IA generativa"],
-    tags: ["Python","Google Gemini","RAG","Embeddings"],
-    text: "Desenvolvi uma aplicação em Python e Gemini para comparar contratos em PDF. Usei busca semântica para localizar cláusulas e vincular as respostas aos trechos de origem."
+    when: "Jan. 2026 – dez. 2026",
+    areas: ["IA generativa", "Dados", "Automação"],
+    tags: ["Python", "SQL", "IA generativa"],
+    text: "Desenvolvi um protótipo com IA generativa para identificar requisitos técnicos em editais de licitação. Estruturei a triagem dos documentos e a comparação de especificações para apoiar a revisão. Usei Python e SQL para consultar, conferir e organizar os dados e realizei testes exploratórios do protótipo."
   },
   {
     id: "speedwagon",
@@ -14,17 +14,17 @@ const experiences = [
     role: "Desenvolvedora front-end",
     when: "Freelance · 2026",
     areas: ["Front-end","Testes"],
-    tags: ["React","JavaScript","Material UI","Jest"],
-    text: "Desenvolvi funcionalidades para aplicações web com React, JavaScript e Material UI. Integrei serviços, corrigi falhas na plataforma e escrevi e mantive testes unitários com Jest."
+    tags: ["React", "JavaScript", "APIs REST", "Jest"],
+    text: "Mantive e ampliei funcionalidades web com React e JavaScript. Corrigi bugs, aprimorei interfaces, integrei APIs REST e escrevi e mantive testes unitários com Jest."
   },
   {
     id: "riot",
-    company: "Operações Riot Games",
+    company: "Riot Games · Operações TDCX e Contax S.A.",
     role: "Suporte técnico e atendimento a jogadores",
     when: "2022–2024",
     areas: ["Suporte"],
-    tags: ["Zendesk","HTML","Suporte técnico"],
-    text: "Atendi jogadores pela Contax (2022–2023) e prestei suporte técnico pela TDCX (2023–2024). Registrei incidentes no Zendesk e encaminhei falhas para análise."
+    tags: ["Zendesk", "Gestão de chamados", "SLAs"],
+    text: "Atuei como Analista de Suporte Técnico na TDCX (2023–2024) e como Analista de Suporte ao Cliente na Contax S.A. (2022–2023). Investiguei incidentes, documentei ocorrências e encaminhei casos às equipes especializadas. Acompanhei os chamados e os prazos de atendimento pelo Zendesk."
   },
   {
     id: "pinup",
@@ -33,7 +33,7 @@ const experiences = [
     when: "2018–2020",
     areas: ["Front-end"],
     tags: ["WordPress","HTML","CSS","JavaScript"],
-    text: "Customizei interfaces de e-commerce em WordPress. Melhorei o cadastro de produtos e organizei dimensões, peso e imagens nas páginas das peças."
+    text: "Desenvolvi e personalizei interfaces de e-commerce em WordPress com HTML, CSS e JavaScript. Aprimorei o painel administrativo e organizei as informações dos produtos para facilitar a manutenção do catálogo."
   }
 ];
 
