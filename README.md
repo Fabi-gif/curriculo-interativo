@@ -1,5 +1,7 @@
 # Currículo interativo · Fabiana Nascimento
 
+[![Status dos testes](https://github.com/Fabi-gif/curriculo-interativo/actions/workflows/validar.yml/badge.svg?branch=main)](https://github.com/Fabi-gif/curriculo-interativo/actions/workflows/validar.yml)
+
 Escolhi meu currículo como primeiro projeto do meu GitHub porque queria reunir minha experiência em um site com a minha cara.
 
 **[Abrir currículo online](https://fabi-gif.github.io/curriculo-interativo/)**
