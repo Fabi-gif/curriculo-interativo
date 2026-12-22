@@ -99,9 +99,11 @@ nav a:hover {
 }
 
 .kicker {
-  font-size: .8rem;
+  font-size: .85rem;
+  line-height: 1.55;
+  text-wrap: balance;
   font-weight: bold;
-  letter-spacing: .10em;
+  letter-spacing: .025em;
 }
 
 .kicker span {
@@ -131,6 +133,18 @@ nav a:hover {
   color: var(--muted);
 }
 
+.lead a {
+  color: var(--purple);
+  text-underline-offset: .18em;
+  font-weight: 600;
+}
+
+.availability {
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.55;
+}
+
 .actions {
   gap: 12px;
   flex-wrap: wrap;
@@ -155,6 +169,10 @@ nav a:hover {
 
 .primary:hover {
   background: var(--cta-hover, #533e5f);
+}
+
+.actions a:not(.primary):hover {
+  background: var(--lilac);
 }
 
 .filters button:hover {

@@ -13,10 +13,21 @@ test('Todas mostra cada experiência uma vez', () => {
 
 test('Cada filtro retorna as experiências da sua área', () => {
   assert.deepEqual(filterByArea('Front-end').map(job => job.id), ['speedwagon', 'pinup']);
-  assert.deepEqual(filterByArea('Testes').map(job => job.id), ['speedwagon']);
+  assert.deepEqual(filterByArea('Testes').map(job => job.id), ['v2', 'speedwagon']);
   assert.deepEqual(filterByArea('IA generativa').map(job => job.id), ['v2']);
-  assert.deepEqual(filterByArea('Suporte').map(job => job.id), ['riot']);
+  assert.deepEqual(filterByArea('Suporte').map(job => job.id), ['riot', 'contax']);
   assert.deepEqual(filterByArea('Desconhecida'), []);
+});
+
+test('O projeto oferece acesso ao painel, ao repositório e aos testes', () => {
+  const page = readFileSync(join(__dirname, '../index.html'), 'utf8');
+  const project = page.split('<section id="projetos"')[1].split('</section>')[0];
+  const repo = 'https://github.com/Fabi-gif/cerebro-de-licitacoes';
+  for (const link of ['https://cerebro-de-licitacoes.fabieana.chatgpt.site/web/', repo, repo + '/actions']) {
+    assert.ok(project.includes('href="' + link + '"'), link);
+  }
+  assert.match(project, /unittest e GitHub Actions/);
+  assert.match(page, /Desenvolvedora Python/);
 });
 
 test('O HTML publicado acompanha os dados das experiências', () => {
